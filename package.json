@@ -1,0 +1,9 @@
+{
+  "name": "fluxer-trivia-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node bot.mjs", "test": "node --test" },
+  "dependencies": { "@fluxerjs/core": "3.5.0" }
+}

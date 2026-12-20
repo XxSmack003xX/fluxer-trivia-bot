@@ -1,0 +1,35 @@
+# Trivia bot for Fluxer. Fill in the two settings marked REQUIRED, then run:
+#   docker compose up -d
+# To update: docker compose pull && docker compose up -d
+# Keep your copy private, because it will hold your bot token.
+name: fluxer-trivia-bot
+
+services:
+  bot:
+    image: ghcr.io/xxsmack003xx/fluxer-trivia-bot:latest
+    init: true
+    restart: unless-stopped
+    environment:
+      # REQUIRED: the address people use to open your Fluxer server
+      FLUXER_URL: "https://chat.example.com"
+      # REQUIRED: the bot token from your own Fluxer server
+      FLUXER_BOT_TOKEN: ""
+
+      # Start of every command
+      PREFIX: "!"
+      # Questions in one game
+      QUESTIONS: "15"
+      # Seconds to answer each question
+      QUESTION_SECONDS: "20"
+      # Seconds the answer is shown before the next question
+      BREAK_SECONDS: "6"
+      # Who wins: "points" (right answers minus wrong ones) or "correct" (most
+      # right answers). The other one breaks ties.
+      WIN_BY: "points"
+      # Use "true" to play only with your own questions (see the README)
+      ONLY_CUSTOM_QUESTIONS: "false"
+    volumes:
+      - trivia-data:/data
+
+volumes:
+  trivia-data:
